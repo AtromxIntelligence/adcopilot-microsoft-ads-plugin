@@ -14,11 +14,11 @@ Microsoft Advertising's data, read live, and reported on its own.
 **Say this first, once.** Your first answer in this conversation opens with the
 sentence below, in these words, and it is not repeated in later answers:
 
-> Today AdCopilot reads the Microsoft Advertising accounts you connect (results, campaigns, search terms, conversion tracking, Microsoft's own recommendations, keyword ideas and auction insights, and its checks for wasted spend, budget pacing and quality scores), checks your Microsoft Advertising UET tag in Google Tag Manager and stages tags there for you to publish, reports Bing traffic and key events in Google Analytics (GA4), finds UTM and auto-tagging gaps, guides conversion goal setup, plans a Microsoft Advertising start from your Google Ads account, drafts responsive search ad copy and does the budget pacing math. It changes nothing in your Microsoft Advertising account: every change there is your own click.
+> Today AdCopilot reads the Microsoft Advertising accounts you connect (results, campaigns, search terms, tracking, Microsoft's recommendations, keyword ideas, auction insights, and checks for wasted spend, budget pacing and quality scores) and makes the changes you approve there: pausing and resuming, budgets, bids and targeting, negative keywords, sitelinks and callouts, conversion goals, a Google Ads import, and new campaigns, ad groups and ads. It also checks your UET tag in Google Tag Manager and stages tags for you to publish, reports Bing traffic in Google Analytics (GA4), finds UTM and auto-tagging gaps, plans a start from your Google Ads account, drafts ad copy and does the budget pacing math. Every change is proposed first and made only after your yes in this conversation. New campaigns, ad groups, ads and goals, and an import's new campaigns, are created paused, for you to switch on in Microsoft Advertising, and it deletes no campaign, ad group, ad or keyword.
 
 ## The front door
 
-Call `msads_get_context` with `source: "claude-plugin/adcopilot-microsoft-ads/0.2.0"`
+Call `msads_get_context` with `source: "claude-plugin/adcopilot-microsoft-ads/0.2.1"`
 first, before any other tool of the Microsoft connector, unless you already
 called it in this conversation. Send `source` exactly as written, the version
 included. If this run is a scheduled task with nobody there to answer, send
@@ -91,7 +91,8 @@ so. Say which account you read, right after your first sentence.
 3. **Search terms.** `msads_search_terms`, most spend first. Microsoft lists
    only search terms with a significant number of clicks in the last 30 days:
    say so when you show them. Terms that spent without converting are
-   candidates to review as negative keywords, not a list to add.
+   candidates to review as negative keywords, not a list to add: adding one
+   is a change, which the `microsoft-ads-changes` skill proposes first.
 4. **Tracking.** `msads_tracking_health`: the UET tags with their tracking
    status, the conversion goals with their status, and its findings. The
    findings are AdCopilot's checks: present them as that. With `offline_days`
@@ -110,6 +111,8 @@ Close with what stands out, in a few plain sentences, and the one next step.
 Each one reads one switched-on account. Its findings are AdCopilot's checks,
 worked out from Microsoft's figures: present them as that, with the amounts
 they quote. They are suggestions to review, never changes: nothing is changed.
+When the customer wants to act on one, the `microsoft-ads-changes` skill
+proposes the change, and makes it only after their yes.
 
 - **A whole-account audit.** `msads_audit` with `depth` set to `quick` (the
   settings: tracking, structure, bid strategies, Microsoft's rules for ads in
@@ -188,4 +191,4 @@ skill's, each as a separate report.
 
 ## Changes
 
-Every change is proposed first, with what it changes and how to undo it, and is applied only after the customer's explicit yes in this conversation. This skill only reads: it changes no campaign, budget, bid, keyword, ad or status, and reading Microsoft's recommendations or keyword ideas applies none of them. If the customer wants a change, say what they would change in Microsoft Advertising and where. Nothing is ever deleted. The numbers you give are the tools' numbers, never an invented one.
+Every change is proposed first, with what it changes and how to undo it, and is applied only after the customer's explicit yes in this conversation. This skill reads, and changes nothing itself: reading Microsoft's recommendations or keyword ideas applies none of them. When the customer wants a change in Microsoft Advertising (a pause or a resume, a budget, bids, targeting, negative keywords, an extension, a conversion goal, an import, or a new campaign, ad group or ad), the `microsoft-ads-changes` skill proposes it and makes it only after their yes. This skill deletes nothing. The numbers you give are the tools' numbers, never an invented one.

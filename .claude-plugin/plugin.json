@@ -1,7 +1,7 @@
 {
   "name": "adcopilot-microsoft-ads",
-  "version": "0.2.0",
-  "description": "Works with Microsoft Advertising: reads the Microsoft Advertising accounts you connect in AdCopilot (results, campaigns, search terms, conversion tracking, Microsoft's own recommendations, keyword ideas and auction insights, and checks for wasted spend, budget pacing and quality scores), and the Microsoft Clarity projects and Bing Webmaster Tools sites you connect where AdCopilot offers them to your workspace. It also checks the UET tag in Google Tag Manager, reports Bing traffic in Google Analytics (GA4), checks UTM and auto-tagging, plans a Google Ads import, drafts responsive search ads and does budget pacing math, in your AI client, through AdCopilot. It changes nothing in Microsoft Advertising, Clarity or Bing Webmaster Tools. Made by Atromx Intelligence, not by Microsoft.",
+  "version": "0.2.1",
+  "description": "Works with Microsoft Advertising: reads the accounts you connect (results, campaigns, search terms, tracking, Microsoft's recommendations, keyword ideas, auction insights, and checks for wasted spend, budget pacing and quality scores) and makes the changes you approve there: pausing and resuming, budgets, bids and bid strategies, targeting, negative keywords, sitelinks and callouts, conversion goals, a Google Ads import, and new campaigns, ad groups and ads. Every change is proposed first and made only after your yes in the conversation. New campaigns, ad groups, ads and goals, and an import's new campaigns, are created paused, for you to switch on in Microsoft Advertising, and it deletes no campaign, ad group, ad or keyword. It also reads Microsoft Clarity and Bing Webmaster Tools where AdCopilot offers them, changing nothing there, checks the UET tag in Tag Manager and reports Bing traffic in GA4. Made by Atromx Intelligence, not by Microsoft.",
   "author": {
     "name": "Atromx Intelligence",
     "url": "https://adcopilot.cloud"

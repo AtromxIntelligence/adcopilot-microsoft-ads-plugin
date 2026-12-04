@@ -1,6 +1,6 @@
 {
   "name": "adcopilot-microsoft-ads-plugin",
-  "description": "AdCopilot for Claude Code, working with Microsoft Advertising: reads the Microsoft Advertising accounts you connect, and the Microsoft Clarity projects and Bing Webmaster Tools sites you connect where AdCopilot offers them, plus UET tag checks in Google Tag Manager, Bing traffic in Google Analytics, UTM hygiene, Google Ads import prep, responsive search ad drafts and budget pacing math. Made by Atromx Intelligence, not by Microsoft.",
+  "description": "AdCopilot for Claude Code, working with Microsoft Advertising: reads the Microsoft Advertising accounts you connect and makes the changes you approve there, each proposed first and made only after your yes (pausing and resuming, budgets, bids, targeting, negative keywords, extensions, conversion goals, a Google Ads import, and new campaigns, ad groups and ads, created paused), and reads the Microsoft Clarity projects and Bing Webmaster Tools sites you connect where AdCopilot offers them, plus UET tag checks in Google Tag Manager, Bing traffic in Google Analytics, UTM hygiene, Google Ads import prep, responsive search ad drafts and budget pacing math. Made by Atromx Intelligence, not by Microsoft.",
   "owner": {
     "name": "Atromx Intelligence",
     "url": "https://adcopilot.cloud"
@@ -9,7 +9,7 @@
     {
       "name": "adcopilot-microsoft-ads",
       "source": "./",
-      "description": "Works with Microsoft Advertising: reads the Microsoft Advertising accounts you connect, and Microsoft Clarity projects and Bing Webmaster Tools sites where AdCopilot offers them, plus UET tag checks in Tag Manager, Bing traffic in GA4, UTM hygiene, Google Ads import prep, ad copy drafts and budget math. It changes nothing in Microsoft's products.",
+      "description": "Works with Microsoft Advertising: reads the Microsoft Advertising accounts you connect and makes the changes you approve there, each proposed first and made only after your yes, with new campaigns, ad groups, ads and goals created paused for you to switch on in Microsoft Advertising; reads Microsoft Clarity projects and Bing Webmaster Tools sites where AdCopilot offers them, changing nothing there; plus UET tag checks in Tag Manager, Bing traffic in GA4, UTM hygiene, Google Ads import prep, ad copy drafts and budget math.",
       "category": "Marketing"
     }
   ]
