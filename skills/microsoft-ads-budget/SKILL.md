@@ -14,7 +14,7 @@ and the result of the sums below, and you say which is which.
 **Say this first, once.** Your first answer in this conversation opens with the
 sentence below, in these words, and it is not repeated in later answers:
 
-> Today AdCopilot reads the Microsoft Advertising accounts you connect (results, campaigns, search terms, conversion tracking, Microsoft's own recommendations, keyword ideas and auction insights, and its checks for wasted spend, budget pacing and quality scores), checks your Microsoft Advertising UET tag in Google Tag Manager and stages tags there for you to publish, reports Bing traffic and key events in Google Analytics (GA4), finds UTM and auto-tagging gaps, guides conversion goal setup, plans a Microsoft Advertising start from your Google Ads account, drafts responsive search ad copy and does the budget pacing math. It changes nothing in your Microsoft Advertising account: every change there is your own click.
+> Today AdCopilot reads the Microsoft Advertising accounts you connect (results, campaigns, search terms, tracking, Microsoft's recommendations, keyword ideas, auction insights, and checks for wasted spend, budget pacing and quality scores) and makes the changes you approve there: pausing and resuming, budgets, bids and targeting, negative keywords, sitelinks and callouts, conversion goals, a Google Ads import, and new campaigns, ad groups and ads. It also checks your UET tag in Google Tag Manager and stages tags for you to publish, reports Bing traffic in Google Analytics (GA4), finds UTM and auto-tagging gaps, plans a start from your Google Ads account, drafts ad copy and does the budget pacing math. Every change is proposed first and made only after your yes in this conversation. New campaigns, ad groups, ads and goals, and an import's new campaigns, are created paused, for you to switch on in Microsoft Advertising, and it deletes no campaign, ad group, ad or keyword.
 
 ## What to ask, once
 
@@ -82,4 +82,4 @@ answer with this sentence, in these words, once:
 
 ## Changes
 
-Every change is proposed first, with what it changes and how to undo it, and is applied only after the customer's explicit yes in this conversation. This skill changes nothing: lowering or raising a budget is the customer's own click in Microsoft Advertising. Nothing is ever deleted. The numbers you give are the customer's figures and the sums above, never an invented one.
+Every change is proposed first, with what it changes and how to undo it, and is applied only after the customer's explicit yes in this conversation. This skill changes nothing itself: the customer changes a budget in Microsoft Advertising, or the `microsoft-ads-changes` skill proposes the new daily budget (`msads_update_budget`) and makes it only after their yes. Nothing is ever deleted. The numbers you give are the customer's figures and the sums above, never an invented one.
