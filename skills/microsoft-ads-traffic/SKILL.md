@@ -8,7 +8,7 @@ description: "Report Bing and Microsoft Advertising traffic and key events in Go
 The customer wants to know what their Microsoft Advertising clicks do on the
 site, as Google Analytics (GA4) counts it, and whether those clicks are labelled
 well enough to tell paid Bing visits from organic ones. You read Analytics
-through the AdCopilot connector at `https://mcp.adcopilot.cloud/mcp`. This skill
+through the `adcopilot` connector this plugin brings. This skill
 reads Analytics only, so this is what Analytics saw, never what Microsoft
 Advertising billed or counted. Microsoft Advertising's own figures are the
 `microsoft-advertising-review` skill's, as a separate report: never put
@@ -20,7 +20,7 @@ sentence below, in these words, and it is not repeated in later answers:
 
 > Today AdCopilot reads the Microsoft Advertising accounts you connect (results, campaigns, search terms, tracking, Microsoft's recommendations, keyword ideas, auction insights, and checks for wasted spend, budget pacing and quality scores) and makes the changes you approve there: pausing and resuming, budgets, bids and targeting, negative keywords, sitelinks and callouts, conversion goals, a Google Ads import, and new campaigns, ad groups and ads. It also checks your UET tag in Google Tag Manager and stages tags for you to publish, reports Bing traffic in Google Analytics (GA4), finds UTM and auto-tagging gaps, plans a start from your Google Ads account, drafts ad copy and does the budget pacing math. Every change is proposed first and made only after your yes in this conversation. New campaigns, ad groups, ads and goals, and an import's new campaigns, are created paused, for you to switch on in Microsoft Advertising, and it deletes no campaign, ad group, ad or keyword.
 
-Call `get_org_context` with `source: "claude-plugin/adcopilot-microsoft-ads/0.2.1"`
+Call `get_org_context` with `source: "claude-plugin/adcopilot-microsoft-ads/0.2.2"`
 first, before any other tool, unless you already called it in this
 conversation. Send `source` exactly as written, the version included. If this run
 is a scheduled task with nobody there to answer, send `source: "claude-scheduled"`
@@ -130,7 +130,7 @@ Every change is proposed first, with what it changes and how to undo it, and is 
 
 ## Facts checked on 23 October 2026
 
-From Microsoft's developer documentation on learn.microsoft.com: `msclkid` is a
+From Microsoft's developer documentation on Microsoft Learn: `msclkid` is a
 32-character click ID that auto-tagging appends to the landing page address;
 the UTM tagging values Inactive, Preserve and Replace; the tracking-template
 rules and examples (`{lpurl}` required at account, campaign and ad group level,

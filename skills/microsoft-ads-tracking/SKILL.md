@@ -8,7 +8,7 @@ description: "Check, through AdCopilot, that Microsoft Advertising's UET tag (th
 The customer wants to know whether Microsoft Advertising's tracking is set up on
 their site: the UET tag (Universal Event Tracking, Microsoft's tracking tag),
 the events behind it, and what is missing. You read their Google Tag Manager
-through the AdCopilot connector at `https://mcp.adcopilot.cloud/mcp`. This skill
+through the `adcopilot` connector this plugin brings. This skill
 reads Tag Manager only: whether the UET tag shows as active in Microsoft
 Advertising, and which conversion goals exist there, are read by the
 `microsoft-advertising-review` skill from the Microsoft connector, as a
@@ -18,7 +18,7 @@ separate report.
 
 > Today AdCopilot reads the Microsoft Advertising accounts you connect (results, campaigns, search terms, tracking, Microsoft's recommendations, keyword ideas, auction insights, and checks for wasted spend, budget pacing and quality scores) and makes the changes you approve there: pausing and resuming, budgets, bids and targeting, negative keywords, sitelinks and callouts, conversion goals, a Google Ads import, and new campaigns, ad groups and ads. It also checks your UET tag in Google Tag Manager and stages tags for you to publish, reports Bing traffic in Google Analytics (GA4), finds UTM and auto-tagging gaps, plans a start from your Google Ads account, drafts ad copy and does the budget pacing math. Every change is proposed first and made only after your yes in this conversation. New campaigns, ad groups, ads and goals, and an import's new campaigns, are created paused, for you to switch on in Microsoft Advertising, and it deletes no campaign, ad group, ad or keyword.
 
-Call `get_org_context` with `source: "claude-plugin/adcopilot-microsoft-ads/0.2.1"`
+Call `get_org_context` with `source: "claude-plugin/adcopilot-microsoft-ads/0.2.2"`
 first, before any other tool, unless you already called it in this
 conversation. Send `source` exactly as written, the version
 included. If this run is a scheduled task with nobody there to answer, send
@@ -64,7 +64,7 @@ You read with `gtm_list_accounts`, `gtm_list_containers`, `gtm_list_workspaces`,
    made from Microsoft's own UET template, which shows as a custom-template tag
    (a type other than `html`, at the time of writing) with the tag ID in its
    fields, or a Custom HTML tag (type `html`) whose code sets up a queue named
-   `uetq`, loads a script from `bat.bing.com/bat.js` and carries the tag ID as
+   `uetq`, loads Microsoft's UET script from a Bing address and carries the tag ID as
    `ti`. That is the shape in Microsoft's own example (checked 23 October 2026);
    Microsoft's code is the referee, so if the customer's code
    loads from a different Microsoft address, or looks different, say so and
@@ -175,8 +175,8 @@ Every change is proposed first, with what it changes and how to undo it, and is 
 
 ## Facts checked on 23 October 2026
 
-From Microsoft's developer documentation on learn.microsoft.com: the UET code
-(queue `uetq`, script `bat.bing.com/bat.js`, tag ID `ti`) and the consent
+From Microsoft's developer documentation on Microsoft Learn: the UET code
+(queue `uetq`, Microsoft's UET script from a Bing address, tag ID `ti`) and the consent
 signal in "Setting up UET for consent mode"; Microsoft's UET template for Tag
 Manager in "Google tag manager template - Consent mode"; the conversion goal
 types in "Universal Event Tracking" and the ConversionGoalType reference;

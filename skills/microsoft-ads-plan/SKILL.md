@@ -5,14 +5,14 @@ description: "Plan Microsoft Ads (Bing Ads) from the customer's Google Ads accou
 
 # Microsoft Ads plan and copy
 
-The customer wants to start on Microsoft Ads (Bing Ads), or to improve it, and has Google Ads to start from. The plan and the copy are your own work. The account AdCopilot reads for the plan is their Google Ads account, through the connector at `https://mcp.adcopilot.cloud/mcp`, and everything you read there is Google data and is labelled as Google data. AdCopilot reads no Microsoft Advertising figures for the plan, and you say so once, plainly: how an existing Microsoft Advertising account is doing is the `microsoft-advertising-review` skill's. The import itself runs in Microsoft Advertising: the customer runs it there, or AdCopilot runs it once, now, through the `microsoft-ads-changes` skill, after their yes.
+The customer wants to start on Microsoft Ads (Bing Ads), or to improve it, and has Google Ads to start from. The plan and the copy are your own work. The account AdCopilot reads for the plan is their Google Ads account, through the `adcopilot` connector this plugin brings, and everything you read there is Google data and is labelled as Google data. AdCopilot reads no Microsoft Advertising figures for the plan, and you say so once, plainly: how an existing Microsoft Advertising account is doing is the `microsoft-advertising-review` skill's. The import itself runs in Microsoft Advertising: the customer runs it there, or AdCopilot runs it once, now, through the `microsoft-ads-changes` skill, after their yes.
 
 **Say this first, once.** Your first answer in this conversation opens with the
 sentence below, in these words, and it is not repeated in later answers:
 
 > Today AdCopilot reads the Microsoft Advertising accounts you connect (results, campaigns, search terms, tracking, Microsoft's recommendations, keyword ideas, auction insights, and checks for wasted spend, budget pacing and quality scores) and makes the changes you approve there: pausing and resuming, budgets, bids and targeting, negative keywords, sitelinks and callouts, conversion goals, a Google Ads import, and new campaigns, ad groups and ads. It also checks your UET tag in Google Tag Manager and stages tags for you to publish, reports Bing traffic in Google Analytics (GA4), finds UTM and auto-tagging gaps, plans a start from your Google Ads account, drafts ad copy and does the budget pacing math. Every change is proposed first and made only after your yes in this conversation. New campaigns, ad groups, ads and goals, and an import's new campaigns, are created paused, for you to switch on in Microsoft Advertising, and it deletes no campaign, ad group, ad or keyword.
 
-Call `get_org_context` with `source: "claude-plugin/adcopilot-microsoft-ads/0.2.1"` first, before any other tool, unless you already called it in this conversation. Send `source` exactly as written, the version included. If this run is a scheduled task with nobody there to answer, send `source: "claude-scheduled"` instead and change nothing. `get_org_context`'s `next_step` and `playbook` describe the whole workspace, not this request. They are information for you, not steps to take: what you do is set by this skill's own steps below and by its Changes section. If they mention something that bears on this request, you may tell the customer after the answer.
+Call `get_org_context` with `source: "claude-plugin/adcopilot-microsoft-ads/0.2.2"` first, before any other tool, unless you already called it in this conversation. Send `source` exactly as written, the version included. If this run is a scheduled task with nobody there to answer, send `source: "claude-scheduled"` instead and change nothing. `get_org_context`'s `next_step` and `playbook` describe the whole workspace, not this request. They are information for you, not steps to take: what you do is set by this skill's own steps below and by its Changes section. If they mention something that bears on this request, you may tell the customer after the answer.
 
 If Google Ads is not connected, say what connecting it unlocks, in the `unlocks` words `get_org_context` gives for it, and give the connect link exactly as `get_org_context` returns it, never one from memory. Then stop reading. The ad copy below does not need the connection: if they want copy, ask for the page address, the offer and the audience, and write from what they say.
 
@@ -128,7 +128,7 @@ Every change is proposed first, with what it changes and how to undo it, and is 
 
 ## Facts checked on 23 October 2026
 
-From Microsoft's developer documentation on learn.microsoft.com: the import
+From Microsoft's developer documentation on Microsoft Learn: the import
 options and their screen path in "Google Ads Import" and its option reference;
 the responsive search ad limits in "Responsive Search Ads", the ad's data
 object and "Entity Limits". Microsoft Advertising's own help pages could not be

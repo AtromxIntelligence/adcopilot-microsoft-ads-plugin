@@ -26,9 +26,9 @@ There are two sign-ins, in this order:
    Clarity. Nobody types a Microsoft or Bing password, or a Clarity token, into
    this chat.
 
-Call `get_org_context` with `source: "claude-plugin/adcopilot-microsoft-ads/0.2.1"`
+Call `get_org_context` with `source: "claude-plugin/adcopilot-microsoft-ads/0.2.2"`
 first, before any other tool of the `adcopilot` connector, and `msads_get_context`
-with `source: "claude-plugin/adcopilot-microsoft-ads/0.2.1"` first, before any
+with `source: "claude-plugin/adcopilot-microsoft-ads/0.2.2"` first, before any
 other tool of the `ms` connector. Send `source` exactly as written, the version
 included. If this run is a scheduled task with nobody there to answer, send
 `source: "claude-scheduled"` instead and change nothing. `get_org_context`'s
@@ -42,17 +42,17 @@ answer.
 Then, from what the two calls report and nothing else:
 
 - **Signed in.** If a call fails or a connector is missing, that connector's
-  sign-in is not done. In Claude Code, the customer runs `/mcp` and signs in
-  to `adcopilot`, then to the plugin's `ms` entry, which Claude Code lists as
-  `plugin:adcopilot-microsoft-ads:ms`. In Claude on the web, in Cowork or in
+  sign-in is not done. In Claude Code, the customer opens Claude Code's list
+  of MCP servers and signs in to `adcopilot` there, then to this plugin's `ms`
+  entry, listed under this plugin's name. In Claude on the web, in Cowork or in
   the desktop app, they open this plugin from the plugin list, then its
   Connectors tab, and Connect `adcopilot`, then `ms`. There is one `adcopilot`
   connector and one AdCopilot account whichever AdCopilot plugins are added.
-  In Claude Code, `/mcp` lists `adcopilot` once, under whichever AdCopilot
+  In Claude Code, that list shows `adcopilot` once, under whichever AdCopilot
   plugin loaded first, and the sign-in belongs to that entry. If Claude asks
-  for a sign-in again after an AdCopilot plugin was added or removed, run
-  `/mcp` and sign in once. Never offer "Add custom connector" to someone who
-  has this plugin installed in Claude: the plugin already brings both
+  for a sign-in again after an AdCopilot plugin was added or removed, they open
+  the same list and sign in once. Never offer "Add custom connector" to someone
+  who has added this plugin in Claude: the plugin already brings both
   connectors. If `msads_get_context` is not among your tools, that proves
   nothing: the client's tool list can be cached or out of date, so call it
   anyway and believe what it says.
@@ -63,8 +63,8 @@ Then, from what the two calls report and nothing else:
   one that is not connected, the `unlocks` text and the connect link exactly as
   `get_org_context` returns them, never a link from memory. If the connector
   answers but reports nothing connected, that is the server working, not a
-  fault: Google products are connected once inside AdCopilot, at
-  `https://app.adcopilot.cloud`, not in this client.
+  fault: Google products are connected once inside AdCopilot, in its web
+  app, not in this client.
 - **Microsoft's products.** One line for each block in `msads_get_context`'s
   `products[]` whose `product` is `microsoft_ads`, `microsoft_clarity` or
   `bing_webmaster`: whether it is connected, and, for its `next_step` value,
@@ -85,7 +85,7 @@ Then, from what the two calls report and nothing else:
   Microsoft Advertising. It deletes no campaign, ad group, ad or keyword, and
   it changes nothing in Microsoft Clarity or Bing Webmaster Tools.
 
-End with the one next step that fits: `/adcopilot-microsoft-ads:review` when
+End with the one next step that fits: this plugin's review command when
 Microsoft Advertising is ready, the connect link `msads_get_context` gives when
-it is not, `/adcopilot-microsoft-ads:check` when Tag Manager or Analytics is
-connected, and `/adcopilot-microsoft-ads:plan` when only Google Ads is.
+it is not, its check command when Tag Manager or Analytics is connected, and
+its plan command when only Google Ads is.

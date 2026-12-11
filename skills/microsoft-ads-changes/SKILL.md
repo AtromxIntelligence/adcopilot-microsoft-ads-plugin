@@ -6,8 +6,7 @@ description: "Make a change in the customer's Microsoft Advertising (Microsoft A
 # Change a Microsoft Advertising account
 
 You change the customer's Microsoft Advertising account through AdCopilot's
-Microsoft connector, the `ms` connector this plugin brings
-(`https://mcp.adcopilot.cloud/microsoft/mcp`), one change at a time and only
+Microsoft connector, the `ms` connector this plugin brings, one change at a time and only
 with their yes. Eleven tools make changes: `msads_set_status`,
 `msads_update_budget`, `msads_update_bids`, `msads_set_targeting`,
 `msads_edit_negatives`, `msads_create_campaign`, `msads_create_ad_group`,
@@ -16,7 +15,7 @@ with their yes. Eleven tools make changes: `msads_set_status`,
 
 ## Before any change
 
-Call `msads_get_context` with `source: "claude-plugin/adcopilot-microsoft-ads/0.2.1"`
+Call `msads_get_context` with `source: "claude-plugin/adcopilot-microsoft-ads/0.2.2"`
 first, unless you already called it in this conversation. Send `source`
 exactly as written, the version included. If this run is a scheduled task
 with nobody there to answer, send `source: "claude-scheduled"` instead and
