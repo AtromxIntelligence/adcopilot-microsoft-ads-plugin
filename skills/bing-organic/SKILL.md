@@ -8,8 +8,7 @@ description: "Read the customer's sites in Bing Webmaster Tools through AdCopilo
 The customer wants to know how their site does in Bing's organic search
 results: the unpaid ones, not Microsoft Advertising. You read the sites they
 have verified in Bing Webmaster Tools through AdCopilot's Microsoft connector,
-the `ms` connector this plugin brings
-(`https://mcp.adcopilot.cloud/microsoft/mcp`), with the Bing Webmaster Tools
+the `ms` connector this plugin brings, with the Bing Webmaster Tools
 login they connected in AdCopilot. Everything here is Bing Webmaster Tools'
 data, read live, and reported on its own.
 
@@ -20,7 +19,7 @@ sentence below, in these words, and it is not repeated in later answers:
 
 ## The front door
 
-Call `msads_get_context` with `source: "claude-plugin/adcopilot-microsoft-ads/0.2.1"`
+Call `msads_get_context` with `source: "claude-plugin/adcopilot-microsoft-ads/0.2.2"`
 first, before any other tool of the Microsoft connector, unless you already
 called it in this conversation. Send `source` exactly as written, the version
 included. If this run is a scheduled task with nobody there to answer, send
@@ -64,14 +63,14 @@ if you offer it, say the customer would also need to disconnect the plugin's
 If `msads_get_context` is not among your tools, that proves nothing: the
 client's tool list can be cached or out of date. Call it anyway and believe
 what it says. If it cannot be called, the `ms` sign-in is not done: say so,
-give the sign-in steps of `/adcopilot-microsoft-ads:setup`, and never describe
+give the sign-in steps of this plugin's setup command, and never describe
 a site you did not read.
 
 ## Which site
 
 `bwt_sites` lists the sites the login has verified in Bing Webmaster Tools,
 each with its address and whether it is switched on in this workspace. Only
-switched-on sites are read, and only those at an `https://` address with no
+switched-on sites are read, and only those at an https address with no
 path; each site's address is the `account_id` the other `bwt_` tools take. If
 more than one could be meant, ask which, by its address. Say which site you
 read.
@@ -94,7 +93,7 @@ read.
    query or page missing because it is not in the list.
 3. **Crawl health.** `bwt_crawl_health`: the latest day's crawl counts (pages
    crawled, crawl errors, pages in the index, inbound links, answers by HTTP
-   code, pages blocked by robots.txt, connection timeouts, DNS failures), the
+   code, pages the site's robots file blocks, connection timeouts, DNS failures), the
    days in range, and the addresses Bing found issues on. With a `url` (a full
    address on the site) it adds what Bing knows of that one page: its HTTP
    status, when it was last crawled and discovered, its size and links. Bing
@@ -118,7 +117,7 @@ The paid side of Bing, Microsoft Advertising, is the
 
 Only when the customer asks to compare their paid and organic Bing search, and
 only when both Microsoft Advertising's block and Bing Webmaster Tools' block
-say `ready`: `msads_paid_vs_organic` with `bing_site` (the site's `https://`
+say `ready`: `msads_paid_vs_organic` with `bing_site` (the site's https
 address) and a switched-on Microsoft Advertising `account_id`. It shows the
 queries in both (paid clicks, spend and conversions beside organic clicks and
 position), paid only, and organic only. A query on one side only may just be

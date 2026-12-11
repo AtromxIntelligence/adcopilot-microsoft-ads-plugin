@@ -7,7 +7,7 @@ description: "Review the customer's Microsoft Advertising (Microsoft Ads, Bing A
 
 The customer wants to know how their Microsoft Advertising account is doing.
 You read it through AdCopilot's Microsoft connector, the `ms` connector this
-plugin brings (`https://mcp.adcopilot.cloud/microsoft/mcp`), with the
+plugin brings, with the
 Microsoft Advertising login they connected in AdCopilot. Everything here is
 Microsoft Advertising's data, read live, and reported on its own.
 
@@ -18,7 +18,7 @@ sentence below, in these words, and it is not repeated in later answers:
 
 ## The front door
 
-Call `msads_get_context` with `source: "claude-plugin/adcopilot-microsoft-ads/0.2.1"`
+Call `msads_get_context` with `source: "claude-plugin/adcopilot-microsoft-ads/0.2.2"`
 first, before any other tool of the Microsoft connector, unless you already
 called it in this conversation. Send `source` exactly as written, the version
 included. If this run is a scheduled task with nobody there to answer, send
@@ -56,7 +56,7 @@ if you offer it, say the customer would also need to disconnect the plugin's
 If `msads_get_context` is not among your tools, that proves nothing: the
 client's tool list can be cached or out of date. Call it anyway and believe
 what it says. If it cannot be called, the `ms` sign-in is not done: say so,
-give the sign-in steps of `/adcopilot-microsoft-ads:setup`, and never describe
+give the sign-in steps of this plugin's setup command, and never describe
 an account you did not read.
 
 ## Which account

@@ -7,8 +7,7 @@ description: "Read the customer's Microsoft Clarity projects through AdCopilot's
 
 The customer wants to know how visitors behave on their site, as Microsoft
 Clarity measures it. You read their Clarity projects through AdCopilot's
-Microsoft connector, the `ms` connector this plugin brings
-(`https://mcp.adcopilot.cloud/microsoft/mcp`). Everything here is Microsoft
+Microsoft connector, the `ms` connector this plugin brings. Everything here is Microsoft
 Clarity's data: dashboard figures for whole groups of visits, never a session,
 a recording or a single visitor, and reported on its own.
 
@@ -19,7 +18,7 @@ sentence below, in these words, and it is not repeated in later answers:
 
 ## The front door
 
-Call `msads_get_context` with `source: "claude-plugin/adcopilot-microsoft-ads/0.2.1"`
+Call `msads_get_context` with `source: "claude-plugin/adcopilot-microsoft-ads/0.2.2"`
 first, before any other tool of the Microsoft connector, unless you already
 called it in this conversation. Send `source` exactly as written, the version
 included. If this run is a scheduled task with nobody there to answer, send
@@ -63,7 +62,7 @@ if you offer it, say the customer would also need to disconnect the plugin's
 If `msads_get_context` is not among your tools, that proves nothing: the
 client's tool list can be cached or out of date. Call it anyway and believe
 what it says. If it cannot be called, the `ms` sign-in is not done: say so,
-give the sign-in steps of `/adcopilot-microsoft-ads:setup`, and never describe
+give the sign-in steps of this plugin's setup command, and never describe
 a project you did not read.
 
 ## Which project
