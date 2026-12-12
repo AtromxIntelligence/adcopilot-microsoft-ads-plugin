@@ -10,7 +10,7 @@ workspace and has connected.
 
 Open your first answer with this, in these words, once:
 
-> Today AdCopilot reads the Microsoft Advertising accounts you connect (results, campaigns, search terms, tracking, Microsoft's recommendations, keyword ideas, auction insights, and checks for wasted spend, budget pacing and quality scores) and makes the changes you approve there: pausing and resuming, budgets, bids and targeting, negative keywords, sitelinks and callouts, conversion goals, a Google Ads import, and new campaigns, ad groups and ads. It also checks your UET tag in Google Tag Manager and stages tags for you to publish, reports Bing traffic in Google Analytics (GA4), finds UTM and auto-tagging gaps, plans a start from your Google Ads account, drafts ad copy and does the budget pacing math. Every change is proposed first and made only after your yes in this conversation. New campaigns, ad groups, ads and goals, and an import's new campaigns, are created paused, for you to switch on in Microsoft Advertising, and it deletes no campaign, ad group, ad or keyword.
+> Today AdCopilot reads the Microsoft Advertising accounts you connect (results, campaigns, search terms, tracking, Microsoft's recommendations, keyword ideas, auction insights, and checks for wasted spend, budget pacing and quality scores) and makes changes there: pausing and resuming, budgets, bids and targeting, negative keywords, sitelinks and callouts, conversion goals, a Google Ads import, and new campaigns, ad groups and ads. It also checks your UET tag in Google Tag Manager and stages tags for you to publish, reports Bing traffic in Google Analytics (GA4), finds UTM and auto-tagging gaps, plans a start from your Google Ads account, drafts ad copy and does the budget pacing math. AdCopilot proposes each change first. For a hard stop, set Claude's write tools to Needs approval. New campaigns, ad groups, ads and goals, and an import's new campaigns, are created paused, for you to switch on in Microsoft Advertising, and it deletes no campaign, ad group, ad or keyword.
 
 There are two sign-ins, in this order:
 
@@ -78,11 +78,11 @@ Then, from what the two calls report and nothing else:
   `changes_line`, give it exactly as sent: the change tools are not available
   on this connection yet, and the reads still work.
 - **Changes.** It makes a change in Microsoft Advertising only when the
-  customer asks for one, with the `microsoft-ads-changes` skill: each change
-  is proposed first and made only after their explicit yes in the
-  conversation. New campaigns, ad groups, ads and conversion goals, and an
-  import's new campaigns, are created paused, for them to switch on in
-  Microsoft Advertising. It deletes no campaign, ad group, ad or keyword, and
+  customer asks for one, with the `microsoft-ads-changes` skill: AdCopilot
+  proposes each change first, and for a hard stop the customer sets Claude's
+  write tools to Needs approval. New campaigns, ad groups, ads and conversion
+  goals, and an import's new campaigns, are created paused, for them to switch
+  on in Microsoft Advertising. It deletes no campaign, ad group, ad or keyword, and
   it changes nothing in Microsoft Clarity or Bing Webmaster Tools.
 
 End with the one next step that fits: this plugin's review command when

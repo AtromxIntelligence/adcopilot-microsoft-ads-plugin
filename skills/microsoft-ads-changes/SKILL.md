@@ -1,6 +1,6 @@
 ---
 name: microsoft-ads-changes
-description: "Make a change in the customer's Microsoft Advertising (Microsoft Ads, Bing Ads) account through AdCopilot's Microsoft connector, each change proposed first and made only after the customer's explicit yes in the conversation: pause or resume a campaign, ad group, ad or keyword; change a daily budget, bids or a bid strategy; add locations, replace an ad schedule or set device bid adjustments; add negative keywords or take them back out; add a sitelink or callout; create a campaign, ad group, responsive search ad or conversion goal, created paused; or run a Microsoft Advertising import of a Google Ads account. Use when the user asks to change, pause, resume, raise, lower, add, create or import something in Microsoft Advertising."
+description: "Make a change in the customer's Microsoft Advertising (Microsoft Ads, Bing Ads) account through AdCopilot's Microsoft connector, each change proposed first: pause or resume a campaign, ad group, ad or keyword; change a daily budget, bids or a bid strategy; add locations, replace an ad schedule or set device bid adjustments; add negative keywords or take them back out; add a sitelink or callout; create a campaign, ad group, responsive search ad or conversion goal, created paused; or run a Microsoft Advertising import of a Google Ads account. Use when the user asks to change, pause, resume, raise, lower, add, create or import something in Microsoft Advertising."
 ---
 
 # Change a Microsoft Advertising account
