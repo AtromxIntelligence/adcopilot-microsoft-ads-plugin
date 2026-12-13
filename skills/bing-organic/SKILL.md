@@ -46,8 +46,11 @@ Google Analytics, as a separate report.
 - `not_on_plan`: Bing Webmaster Tools is not available on this workspace's
   current plan. Say so in the words of the block's `plan_line`, add nothing of
   your own about plans, and run none of Bing Webmaster Tools' tools.
-- `switch_on_accounts`: the workspace owner switches sites on in AdCopilot.
-  Give the block's `accounts_url` exactly as sent when it has one.
+- `switch_on_accounts`: none of the sites this login reaches is switched on in
+  this workspace. New sites switch on by themselves when they are found, and
+  one switched off earlier stays off. The owner or a member can switch on, in
+  AdCopilot, a site their own Bing Webmaster Tools login reaches. Give the
+  block's `accounts_url` exactly as sent when it has one.
 - `suspended`: give `suspended_line` exactly as sent.
 - `readd_connector`: Bing Webmaster Tools is connected, but this AI client's
   sign-in to the `ms` connector was made before it could reach it. Tell the

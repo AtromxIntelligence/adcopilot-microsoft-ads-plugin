@@ -45,8 +45,11 @@ read nothing from Clarity.
 - `not_on_plan`: Microsoft Clarity is not available on this workspace's
   current plan. Say so in the words of the block's `plan_line`, add nothing of
   your own about plans, and run none of Microsoft Clarity's tools.
-- `switch_on_accounts`: the workspace owner switches projects on in AdCopilot.
-  Give the block's `accounts_url` exactly as sent when it has one.
+- `switch_on_accounts`: none of the projects added for this person is switched
+  on in this workspace. A project new to the workspace switches on by itself
+  when it is added, and one switched off earlier stays off. The owner or a
+  member can switch on, in AdCopilot, a project they added themselves. Give
+  the block's `accounts_url` exactly as sent when it has one.
 - `suspended`: give `suspended_line` exactly as sent.
 - `readd_connector`: Microsoft Clarity is connected, but this AI client's
   sign-in to the `ms` connector was made before it could reach it. Tell the

@@ -39,8 +39,13 @@ to the customer exactly as sent, never reworded, and never a link from memory.
 - `not_on_plan`: Microsoft Advertising is not available on this workspace's
   current plan. Say so in the words of the block's `plan_line`, add nothing of
   your own about plans, and run none of Microsoft Advertising's tools.
-- `switch_on_accounts`: the workspace owner switches accounts on in
-  AdCopilot. Give the block's `accounts_url` exactly as sent when it has one.
+- `switch_on_accounts`: none of the accounts this login reaches is switched
+  on in this workspace. New accounts that are Active and in Expert mode switch
+  on by themselves when they are found, up to the number of ad accounts the
+  plan has room for, and one switched off earlier stays off. The owner or a
+  member can switch on, in AdCopilot, an account their own Microsoft
+  Advertising login reaches, within the plan's limit. Give the block's
+  `accounts_url` exactly as sent when it has one.
 - `suspended`: give `suspended_line` exactly as sent.
 - `readd_connector`: Microsoft Advertising is connected, but this AI client's
   sign-in to the `ms` connector was made before it could reach it. Tell the

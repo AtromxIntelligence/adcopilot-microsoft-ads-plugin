@@ -20,12 +20,12 @@ The plugin is MIT licensed. The AdCopilot connector it brings is a hosted servic
 
 ## Install
 
-Three steps on every surface: add the plugin, sign in to the two connectors it brings, then connect your Microsoft products inside AdCopilot.
+Three steps on every surface: add the plugin, sign in to its Microsoft connector, `ms`, then connect your Microsoft products inside AdCopilot. The plugin also brings AdCopilot's Google connector, `adcopilot`: sign in to it only if you also want the UET tag check in Google Tag Manager, Bing traffic in Google Analytics or the import plan from Google Ads.
 
 ### claude.ai, Cowork and the desktop app
 
 1. Open **Customize**, then **Plugins**, search for "AdCopilot for Microsoft Ads, Bing Webmaster, Clarity", and click **Add**.
-2. In the plugin, open its **Connectors** tab, click **Connect** beside `adcopilot` and sign in, then do the same beside `ms`.
+2. In the plugin, open its **Connectors** tab, click **Connect** beside `ms` and sign in. Do the same beside `adcopilot` only if you also use Google Tag Manager, Google Analytics or Google Ads.
 
 ### Claude Code
 
@@ -35,11 +35,11 @@ Three steps on every surface: add the plugin, sign in to the two connectors it b
 /mcp
 ```
 
-The last step opens the connector list. Choose `adcopilot` and sign in, then choose the plugin's `ms` entry and sign in with the same AdCopilot account. The plugin registers both connectors for you, `https://mcp.adcopilot.cloud/mcp` and `https://mcp.adcopilot.cloud/microsoft/mcp`, so there is no separate add step.
+The last step opens the connector list. Choose the plugin's `ms` entry and sign in. Choose `adcopilot` and sign in with the same AdCopilot account only if you also use Google Tag Manager, Google Analytics or Google Ads. The plugin registers both connectors for you, `https://mcp.adcopilot.cloud/microsoft/mcp` and `https://mcp.adcopilot.cloud/mcp`, so there is no separate add step.
 
 ### Then, on every surface
 
-Connect your products once, inside AdCopilot, at https://app.adcopilot.cloud: your Microsoft Advertising login on Microsoft's own sign-in page; where your workspace has them, each Microsoft Clarity project you want read and your Bing Webmaster Tools login; and Google Tag Manager, Google Analytics 4 and Google Ads for the tag check, the traffic report and the import plan. A fresh sign-in can report nothing connected; that is the server answering correctly. Run `/adcopilot-microsoft-ads:setup` first: it says what is connected and gives each connect link. Which of Microsoft Advertising, Microsoft Clarity and Bing Webmaster Tools your workspace and its AdCopilot plan include is what the Microsoft connector says, in its own words.
+Connect your products once, inside AdCopilot, at https://app.adcopilot.cloud: your Microsoft Advertising login on Microsoft's own sign-in page; where your workspace has them, each Microsoft Clarity project you want read and your Bing Webmaster Tools login; and, only if you want the tag check, the traffic report or the import plan, Google Tag Manager, Google Analytics 4 or Google Ads. A fresh sign-in can report nothing connected; that is the server answering correctly. Run `/adcopilot-microsoft-ads:setup` first: it says what is connected and gives each connect link. Which of Microsoft Advertising, Microsoft Clarity and Bing Webmaster Tools your workspace and its AdCopilot plan include is what the Microsoft connector says, in its own words.
 
 ## Already use another AdCopilot plugin?
 
@@ -49,7 +49,7 @@ There is one `adcopilot` connector and one AdCopilot account, whichever AdCopilo
 
 Four commands, which you type:
 
-- `/adcopilot-microsoft-ads:setup` checks both connectors are signed in, says what works today, and says which Google and Microsoft products are connected.
+- `/adcopilot-microsoft-ads:setup` checks the `ms` connector is signed in (and `adcopilot`, if you use it), says what works today, and says which Microsoft and Google products are connected.
 - `/adcopilot-microsoft-ads:review` reviews your Microsoft Advertising account.
 - `/adcopilot-microsoft-ads:check` runs the tracking check, then the traffic report.
 - `/adcopilot-microsoft-ads:plan` plans a Microsoft Ads start from your Google Ads account, with an optional goal.
