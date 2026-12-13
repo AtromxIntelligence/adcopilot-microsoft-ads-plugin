@@ -35,6 +35,10 @@ If Google Analytics 4 is not connected, say what connecting it unlocks, in the
 exactly as `get_org_context` returns it, never one from memory. Then stop:
 invent no traffic number for a property you cannot read.
 
+This report reads Google Analytics 4, so it needs the `adcopilot` sign-in. If
+`get_org_context` cannot be called, that sign-in is not done: say so plainly, give
+the sign-in steps for the client in use (the `setup` command lists them), and stop.
+
 ## The reads
 
 `ga4_list_account_summaries` finds the properties. If there is more than one, ask which, by the name Analytics shows. `ga4_get_metadata` lists the dimension and metric names that property accepts, so use it rather than guess a name that may be absent. `ga4_run_report` reads the numbers, and `ga4_list_conversion_events` lists what the property counts as a key event (the tool keeps the older word, conversion). Dates go in as `YYYY-MM-DD`, and you state the two ranges you compare, by date, in the answer.

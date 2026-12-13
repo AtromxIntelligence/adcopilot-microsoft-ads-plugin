@@ -34,6 +34,11 @@ exactly as `get_org_context` returns it, never one from memory. Then stop: do no
 guess what is in a container you cannot read. You may still offer to walk them
 through Microsoft's UET Tag Helper below, which needs no connection.
 
+This check reads Google Tag Manager, so it needs the `adcopilot` sign-in. If
+`get_org_context` cannot be called, that sign-in is not done: say so plainly, give
+the sign-in steps for the client in use (the `setup` command lists them), and stop
+in the same way.
+
 ## What you can and cannot see
 
 You read with `gtm_list_accounts`, `gtm_list_containers`, `gtm_list_workspaces`, `gtm_list_tags`, `gtm_list_triggers` and `gtm_list_version_headers`. You write, only on a yes, with `gtm_create_trigger` and `gtm_create_tag`.
