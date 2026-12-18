@@ -122,6 +122,8 @@ To report a security problem, write to support@adcopilot.cloud. Please do not po
 
 ## Version
 
+**0.2.3 (2026-12-18)**: text only. Sign in to `ms` first: this README, the `setup` command and the skills put the Microsoft connector first, and the `adcopilot` sign-in only if you also use Google Tag Manager, Google Analytics or Google Ads. The Google skills say they need that sign-in. The listing and the skills say that AdCopilot proposes each change first, in place of the older approval wording. What the connectors do is unchanged.
+
 **0.2.2 (2026-12-11)**: text only. The skills and commands now describe the two connectors, Microsoft's documentation and the sign-in steps in words, without web addresses or commands to type; AdCopilot's addresses are in this README and in the plugin's listing. The connectors, the tools the skills use and what each skill does are unchanged from 0.2.1.
 
 **0.2.1 (2026-12-04)**: the plugin now names the Microsoft Advertising changes that AdCopilot's Microsoft connector makes, each proposed first. A new microsoft-ads-changes skill pauses and resumes campaigns, ad groups, ads and keywords, changes daily budgets, bids, bid strategies and targeting, adds negative keywords or takes them back out, adds sitelinks and callouts, adds conversion goals, runs a Microsoft Advertising import of your Google Ads campaigns, and creates campaigns, ad groups and responsive search ads. New campaigns, ad groups, ads and conversion goals, and the campaigns an import brings in, are created paused, for you to switch on in Microsoft Advertising. The other skills, setup and this README now say so, and the review, plan, budget and tracking skills hand a change to the new skill. Microsoft Clarity and Bing Webmaster Tools are still read only.

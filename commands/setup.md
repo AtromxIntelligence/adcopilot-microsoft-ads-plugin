@@ -27,10 +27,10 @@ There are two sign-ins, in this order:
    Clarity. Nobody types a Microsoft or Bing password, or a Clarity token, into
    this chat.
 
-Call `msads_get_context` with `source: "claude-plugin/adcopilot-microsoft-ads/0.2.2"`
+Call `msads_get_context` with `source: "claude-plugin/adcopilot-microsoft-ads/0.2.3"`
 first, before any other tool of the `ms` connector, and, when the `adcopilot`
 connector is there, `get_org_context` with
-`source: "claude-plugin/adcopilot-microsoft-ads/0.2.2"` first, before any other
+`source: "claude-plugin/adcopilot-microsoft-ads/0.2.3"` first, before any other
 tool of the `adcopilot` connector. Send `source` exactly as written, the version
 included. If this run is a scheduled task with nobody there to answer, send
 `source: "claude-scheduled"` instead and change nothing. `get_org_context`'s

@@ -20,7 +20,7 @@ sentence below, in these words, and it is not repeated in later answers:
 
 > Today AdCopilot reads the Microsoft Advertising accounts you connect (results, campaigns, search terms, tracking, Microsoft's recommendations, keyword ideas, auction insights, and checks for wasted spend, budget pacing and quality scores) and makes changes there: pausing and resuming, budgets, bids and targeting, negative keywords, sitelinks and callouts, conversion goals, a Google Ads import, and new campaigns, ad groups and ads. It also checks your UET tag in Google Tag Manager and stages tags for you to publish, reports Bing traffic in Google Analytics (GA4), finds UTM and auto-tagging gaps, plans a start from your Google Ads account, drafts ad copy and does the budget pacing math. AdCopilot proposes each change first. For a hard stop, set Claude's write tools to Needs approval. New campaigns, ad groups, ads and goals, and an import's new campaigns, are created paused, for you to switch on in Microsoft Advertising, and it deletes no campaign, ad group, ad or keyword.
 
-Call `get_org_context` with `source: "claude-plugin/adcopilot-microsoft-ads/0.2.2"`
+Call `get_org_context` with `source: "claude-plugin/adcopilot-microsoft-ads/0.2.3"`
 first, before any other tool, unless you already called it in this
 conversation. Send `source` exactly as written, the version included. If this run
 is a scheduled task with nobody there to answer, send `source: "claude-scheduled"`
