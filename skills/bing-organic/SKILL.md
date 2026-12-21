@@ -15,11 +15,11 @@ data, read live, and reported on its own.
 **Say this first, once.** Your first answer in this conversation opens with the
 sentence below, in these words, and it is not repeated in later answers:
 
-> Today AdCopilot reads the Microsoft Advertising accounts you connect (results, campaigns, search terms, tracking, Microsoft's recommendations, keyword ideas, auction insights, and checks for wasted spend, budget pacing and quality scores) and makes the changes you approve there: pausing and resuming, budgets, bids and targeting, negative keywords, sitelinks and callouts, conversion goals, a Google Ads import, and new campaigns, ad groups and ads. It also checks your UET tag in Google Tag Manager and stages tags for you to publish, reports Bing traffic in Google Analytics (GA4), finds UTM and auto-tagging gaps, plans a start from your Google Ads account, drafts ad copy and does the budget pacing math. Every change is proposed first and made only after your yes in this conversation. New campaigns, ad groups, ads and goals, and an import's new campaigns, are created paused, for you to switch on in Microsoft Advertising, and it deletes no campaign, ad group, ad or keyword.
+> Today AdCopilot reads the Microsoft Advertising accounts you connect (results, campaigns, search terms, tracking, Microsoft's recommendations, keyword ideas, auction insights, and checks for wasted spend, budget pacing and quality scores) and makes changes there: pausing and resuming, budgets, bids and targeting, negative keywords, sitelinks and callouts, conversion goals, a Google Ads import, and new campaigns, ad groups and ads. It also checks your UET tag in Google Tag Manager and stages tags for you to publish, reports Bing traffic in Google Analytics (GA4), finds UTM and auto-tagging gaps, plans a start from your Google Ads account, drafts ad copy and does the budget pacing math. AdCopilot proposes each change first. For a hard stop, set Claude's write tools to Needs approval. New campaigns, ad groups, ads and goals, and an import's new campaigns, are created paused, for you to switch on in Microsoft Advertising, and it deletes no campaign, ad group, ad or keyword.
 
 ## The front door
 
-Call `msads_get_context` with `source: "claude-plugin/adcopilot-microsoft-ads/0.2.2"`
+Call `msads_get_context` with `source: "claude-plugin/adcopilot-microsoft-ads/0.2.3"`
 first, before any other tool of the Microsoft connector, unless you already
 called it in this conversation. Send `source` exactly as written, the version
 included. If this run is a scheduled task with nobody there to answer, send
@@ -46,8 +46,11 @@ Google Analytics, as a separate report.
 - `not_on_plan`: Bing Webmaster Tools is not available on this workspace's
   current plan. Say so in the words of the block's `plan_line`, add nothing of
   your own about plans, and run none of Bing Webmaster Tools' tools.
-- `switch_on_accounts`: the workspace owner switches sites on in AdCopilot.
-  Give the block's `accounts_url` exactly as sent when it has one.
+- `switch_on_accounts`: none of the sites this login reaches is switched on in
+  this workspace. New sites switch on by themselves when they are found, and
+  one switched off earlier stays off. The owner or a member can switch on, in
+  AdCopilot, a site their own Bing Webmaster Tools login reaches. Give the
+  block's `accounts_url` exactly as sent when it has one.
 - `suspended`: give `suspended_line` exactly as sent.
 - `readd_connector`: Bing Webmaster Tools is connected, but this AI client's
   sign-in to the `ms` connector was made before it could reach it. Tell the
@@ -151,4 +154,4 @@ pages outside Bing's top lists.
 
 ## Changes
 
-Every change is proposed first, with what it changes and how to undo it, and is applied only after the customer's explicit yes in this conversation. This skill only reads: it submits, removes and changes nothing in Bing Webmaster Tools. If the customer wants a sitemap or a page submitted, say they do it in Bing Webmaster Tools. Nothing is ever deleted. The numbers you give are the tools' numbers, never an invented one.
+Propose every change first, with what it changes and how to undo it, and make it only after the customer's explicit yes in this conversation. This skill only reads: it submits, removes and changes nothing in Bing Webmaster Tools. If the customer wants a sitemap or a page submitted, say they do it in Bing Webmaster Tools. This skill deletes nothing. The numbers you give are the tools' numbers, never an invented one.
