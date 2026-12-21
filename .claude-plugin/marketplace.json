@@ -9,7 +9,7 @@
     {
       "name": "adcopilot-microsoft-ads",
       "source": "./",
-      "description": "Works with Microsoft Advertising: reads the Microsoft Advertising accounts you connect and makes changes there, each proposed first, with new campaigns, ad groups, ads and goals created paused for you to switch on in Microsoft Advertising; reads Microsoft Clarity projects and Bing Webmaster Tools sites where AdCopilot offers them, changing nothing there; plus UET tag checks in Tag Manager, Bing traffic in GA4, UTM hygiene, Google Ads import prep, ad copy drafts and budget math.",
+      "description": "Works with Microsoft Advertising: reads the Microsoft Advertising accounts you connect and makes changes there, each proposed first, with new campaigns, ad groups, ads and goals created paused for you to switch on in Microsoft Advertising; reads Microsoft Clarity projects and Bing Webmaster Tools sites where AdCopilot offers them, changing nothing there; plus UET tag checks in Tag Manager, Bing traffic in GA4, UTM hygiene, Google Ads import prep, ad copy drafts and budget math. Made by Atromx Intelligence, not by Microsoft.",
       "category": "Marketing"
     }
   ]
