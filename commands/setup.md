@@ -1,8 +1,9 @@
 ---
-description: "Check that the plugin's Microsoft connector is signed in, say what works today for Microsoft Ads (Bing Ads), which of Microsoft Advertising, Microsoft Clarity and Bing Webmaster Tools the Microsoft connector offers and has connected, and, if you also use the plugin's Google connector, which Google products are connected."
+description: "Check that AdCopilot's Microsoft connector, which this plugin brings, is signed in, say what works today for Microsoft Ads (Bing Ads), which of Microsoft Advertising, Microsoft Clarity and Bing Webmaster Tools the Microsoft connector offers and has connected, and, if you also use the plugin's Google connector, which Google products are connected."
 ---
 
-Check that this plugin's Microsoft connector, `ms`, is signed in, say plainly
+Check that this plugin's Microsoft connector, `ms` (AdCopilot's own, made and run by Atromx Intelligence, not by Microsoft),
+is signed in, say plainly
 what this plugin does for Microsoft Ads (Bing Ads) today and what it does not,
 say which of Microsoft Advertising, Microsoft Clarity and Bing Webmaster Tools
 the Microsoft connector offers this workspace and has connected, and, when the
@@ -15,7 +16,7 @@ Open your first answer with this, in these words, once:
 There are two sign-ins, in this order:
 
 1. **AdCopilot, in this AI client.** First `ms`, AdCopilot's Microsoft
-   connector. The plugin also brings `adcopilot`, for Google Tag Manager,
+   connector, made and run by Atromx Intelligence, not by Microsoft. The plugin also brings `adcopilot`, for Google Tag Manager,
    Google Analytics 4 and Google Ads: it is needed only if the customer also
    wants the UET tag check, Bing traffic in Analytics or the import plan from
    Google Ads. Each is signed in once, with the same AdCopilot account.
@@ -27,10 +28,10 @@ There are two sign-ins, in this order:
    Clarity. Nobody types a Microsoft or Bing password, or a Clarity token, into
    this chat.
 
-Call `msads_get_context` with `source: "claude-plugin/adcopilot-microsoft-ads/0.2.3"`
+Call `msads_get_context` with `source: "claude-plugin/adcopilot-microsoft-ads/0.2.4"`
 first, before any other tool of the `ms` connector, and, when the `adcopilot`
 connector is there, `get_org_context` with
-`source: "claude-plugin/adcopilot-microsoft-ads/0.2.3"` first, before any other
+`source: "claude-plugin/adcopilot-microsoft-ads/0.2.4"` first, before any other
 tool of the `adcopilot` connector. Send `source` exactly as written, the version
 included. If this run is a scheduled task with nobody there to answer, send
 `source: "claude-scheduled"` instead and change nothing. `get_org_context`'s

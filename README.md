@@ -20,7 +20,7 @@ The plugin is MIT licensed. The AdCopilot connector it brings is a hosted servic
 
 ## Install
 
-Three steps on every surface: add the plugin, sign in to its Microsoft connector, `ms`, then connect your Microsoft products inside AdCopilot. The plugin also brings AdCopilot's Google connector, `adcopilot`: sign in to it only if you also want the UET tag check in Google Tag Manager, Bing traffic in Google Analytics or the import plan from Google Ads.
+Three steps on every surface: add the plugin, sign in to its Microsoft connector, `ms` (AdCopilot's own, made and run by Atromx Intelligence at mcp.adcopilot.cloud, not by Microsoft), then connect your Microsoft products inside AdCopilot. The plugin also brings AdCopilot's Google connector, `adcopilot`: sign in to it only if you also want the UET tag check in Google Tag Manager, Bing traffic in Google Analytics or the import plan from Google Ads.
 
 ### claude.ai, Cowork and the desktop app
 
@@ -121,6 +121,8 @@ Open an issue at https://github.com/AtromxIntelligence/adcopilot-microsoft-ads-p
 To report a security problem, write to support@adcopilot.cloud. Please do not post it in a public issue.
 
 ## Version
+
+**0.2.4 (2026-12-21)**: text only. The listing, this README and the `setup` command say who makes the `ms` connector: it is AdCopilot's own Microsoft connector, made and run by Atromx Intelligence, not by Microsoft. What the connectors do is unchanged.
 
 **0.2.3 (2026-12-18)**: text only. Sign in to `ms` first: this README, the `setup` command and the skills put the Microsoft connector first, and the `adcopilot` sign-in only if you also use Google Tag Manager, Google Analytics or Google Ads. The Google skills say they need that sign-in. The listing and the skills say that AdCopilot proposes each change first, in place of the older approval wording. What the connectors do is unchanged.
 

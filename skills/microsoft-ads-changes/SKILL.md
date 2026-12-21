@@ -15,7 +15,7 @@ with their yes. Eleven tools make changes: `msads_set_status`,
 
 ## Before any change
 
-Call `msads_get_context` with `source: "claude-plugin/adcopilot-microsoft-ads/0.2.3"`
+Call `msads_get_context` with `source: "claude-plugin/adcopilot-microsoft-ads/0.2.4"`
 first, unless you already called it in this conversation. Send `source`
 exactly as written, the version included. If this run is a scheduled task
 with nobody there to answer, send `source: "claude-scheduled"` instead and
